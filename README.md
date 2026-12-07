@@ -14,9 +14,9 @@
 
 ## Our Method
 
-We propose **PAVInter**, an efficient audio-visual speech separation framework that continuously exploits complementary audio and visual information throughout multi-resolution sequence modeling.
+We propose **PAVInter**, a framework that progressively combines speech features with visual cues from the target speakers to separate their voices in a mixture.
 
-PAVInter comprises two core components: the **Interactive State-Aware Model (ISAM)** and **Multi-Scale Attentive State-Space Sequence Modeling (MASS)**. ISAM combines cross-attention with convolutional state-space modeling to enable continuous cross-modal interaction across network layers. MASS integrates temporal-channel enhancement, parallel temporal convolution and state-space branches, and self-attention to jointly capture local dynamics, long-range dependencies, and global context.
+The **Interactive State-Aware Module (ISAM)** models interactions between speech and visual features across successive layers. The **Multi-Scale Attentive State-Space Network (MASS)** models local details, channel relationships, and long-range temporal dependencies within each feature sequence.
 
 Experiments on GRID-Mix, LRS2-Mix, and LRS3-Mix demonstrate a favorable balance between separation performance, model size, computational cost, and training memory consumption.
 
@@ -34,7 +34,7 @@ https://github.com/user-attachments/assets/bf8b7764-7fbd-4866-8d99-ea22ac9cfd66
 
 ### Main Framework
 
-PAVInter adopts a multi-scale encoder-decoder architecture for time-domain audio-visual speech separation. Separate MASS branches first enhance the contextual representations of the encoded audio and visual features. ISAM then enables continuous cross-modal interaction across resolutions and network layers. Following adaptive gated fusion, an audio-visual MASS branch further refines the fused representation for mask estimation and waveform reconstruction.
+The audio encoder maps the mixture waveform to a feature sequence, and a pretrained lip-reading network extracts mouth embeddings for each target speaker. Separate audio and visual MASS branches feed features from successive layers to ISAM. After gated fusion, AV-MASS refines the fused features for mask estimation, and the multi-scale decoder reconstructs the separated waveforms.
 
 <p align="center">
   <img src="Pic/ContinInter12_low.jpg" alt="Overall architecture of PAVInter" width="100%">
@@ -44,17 +44,17 @@ PAVInter adopts a multi-scale encoder-decoder architecture for time-domain audio
   <em>Overall architecture of PAVInter.</em>
 </p>
 
-### Interactive State-Aware Model
+### Interactive State-Aware Module
 
-The **Interactive State-Aware Model (ISAM)** comprises stacked **Cross-Modal Dynamic State Blocks (CDSBs)** followed by **Adaptive Gated Fusion (AGF)**.
+The **Interactive State-Aware Module (ISAM)** stacks **Cross-DWTC-SSM Blocks (CDSBs)** and combines their final audio and visual representations through **adaptive gated fusion (AGF)**.
 
-Within each CDSB, cross-attention establishes associations between audio and visual features, while convolutional state-space modeling captures temporal dependencies in the attended representations. Repeating these operations across layers progressively refines both streams, allowing complementary cross-modal information to inform sequence modeling throughout the network. AGF then adaptively weights and combines the resulting audio and visual representations.
+Within each CDSB, cross-attention first associates speech features with visual cues. Cross-DWTC-SSM (CDS) then propagates the attended information over time through recurrent state updates. After the last block, AGF weights the two streams to form the fused representation.
 
-### Multi-Scale Attentive State-Space Sequence Modeling
+### Multi-Scale Attentive State-Space Network
 
-**Multi-Scale Attentive State-Space Sequence Modeling (MASS)** integrates temporal-channel enhancement, parallel temporal convolution and selective state-space branches, self-attention, and residual connections.
+The **Multi-Scale Attentive State-Space Network (MASS)** combines a temporal-channel enhancement block (TCEB), a dual-branch DWTC-SSM module, and global self-attention through residual connections.
 
-Temporal-channel enhancement enriches feature representations, while the parallel branches capture local temporal structure and long-range dependencies. Self-attention further models global contextual relationships. Together, these operations support complementary sequence modeling across multiple temporal scales.
+TCEB combines pooled responses to emphasize target-relevant features. In DWTC-SSM, depthwise separable temporal convolution captures local patterns at multiple scales, while the state-space branch models long-range temporal dependencies. Global self-attention then relates features at different time steps.
 
 <p align="center">
   <img src="Pic/MREB2.jpg" alt="Detailed architecture of a PAVInter network component" width="60%">
