@@ -2,9 +2,8 @@
 
 # PAVInter
 
-### State-Space and Attention-Aware Audio-Visual Continuous Interaction Modeling for Efficient Speech Separation
+### Progressive Cross-Modal Interaction with State Space and Attention Modeling for Efficient Audio-Visual Speech Separation
 
-**Debang Liu<sup>†</sup>, Tianqi Zhang, and Mads Christensen**
 
 [Our Method](#our-method) • [Demo](#demo) • [Network Architecture](#network-architecture) • [Results](#results) • [Code](#code-availability) • [Citation](#citation)
 
