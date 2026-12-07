@@ -37,7 +37,7 @@ https://github.com/user-attachments/assets/bf8b7764-7fbd-4866-8d99-ea22ac9cfd66
 The audio encoder maps the mixture waveform to a feature sequence, and a pretrained lip-reading network extracts mouth embeddings for each target speaker. Separate audio and visual MASS branches feed features from successive layers to ISAM. After gated fusion, AV-MASS refines the fused features for mask estimation, and the multi-scale decoder reconstructs the separated waveforms.
 
 <p align="center">
-  <img src="Pic/ContinInter12_low.jpg" alt="Overall architecture of PAVInter" width="100%">
+  <img src="Pic/AVInterFormer14.jpg" alt="Overall architecture of PAVInter" width="100%">
 </p>
 
 <p align="center">
@@ -56,10 +56,6 @@ The **Multi-Scale Attentive State-Space Network (MASS)** combines a temporal-cha
 
 TCEB combines pooled responses to emphasize target-relevant features. In DWTC-SSM, depthwise separable temporal convolution captures local patterns at multiple scales, while the state-space branch models long-range temporal dependencies. Global self-attention then relates features at different time steps.
 
-<p align="center">
-  <img src="Pic/MREB2.jpg" alt="Detailed architecture of a PAVInter network component" width="60%">
-</p>
-
 ---
 
 ## Results
@@ -73,7 +69,7 @@ PAVInter achieves competitive separation performance with a compact architecture
 The following bubble chart compares separation performance, computational cost, and model size. The horizontal axis denotes MACs, the vertical axis denotes SI-SNRi, and bubble size represents the number of model parameters.
 
 <p align="center">
-  <img src="Pic/macs_si_snri_model_size_bubble-v12.jpg" alt="Bubble chart comparing SI-SNRi, MACs, and model size" width="70%">
+  <img src="Pic/macs_si_snri_model_size_bubble_v3.png" alt="Bubble chart comparing SI-SNRi, MACs, and model size" width="70%">
 </p>
 
 <p align="center">
@@ -85,7 +81,7 @@ The following bubble chart compares separation performance, computational cost, 
 The following figure visualizes lip embeddings from the evaluation datasets.
 
 <p align="center">
-  <img src="Pic/Dataset%20visualization1.png" alt="Visualization of lip embeddings across datasets" width="100%">
+  <img src="Pic/dataset_visualization2.jpg" alt="Visualization of lip embeddings across datasets" width="100%">
 </p>
 
 <p align="center">
@@ -97,7 +93,7 @@ The following figure visualizes lip embeddings from the evaluation datasets.
 The following figure provides a qualitative comparison of speech separation results through spectrogram visualization.
 
 <p align="center">
-  <img src="Pic/spectrogram%20visualization.png" alt="Spectrogram visualization of speech separation results" width="100%">
+  <img src="Pic/Visualization%20of%20Model%20Spectrograms2.png" alt="Spectrogram visualization of speech separation results" width="100%">
 </p>
 
 <p align="center">
